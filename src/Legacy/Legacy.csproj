@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+
+    <!--
+      .NET Framework 4.8, which is where a great many line-of-business applications
+      still are. The language version follows from it: net48 defaults to C# 7.3, so
+      there are no records, no top-level statements, no nullable reference types and
+      no async streams anywhere in this project. That constraint is the point — it is
+      what the code actually being migrated looks like.
+    -->
+    <TargetFramework>net48</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Legacy</RootNamespace>
+    <AssemblyName>Legacy</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lets the .NET 10 SDK compile against net48 without Visual Studio installed. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+
+    <!-- ASP.NET Web API 2, self-hosted on OWIN: the stack this era of service was built on. -->
+    <PackageReference Include="Microsoft.AspNet.WebApi.OwinSelfHost" Version="5.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>
